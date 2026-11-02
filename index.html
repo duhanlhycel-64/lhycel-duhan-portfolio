@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Ma. Lhycel Duhan, Computer Engineering student specializing in Machine Learning, Frontend Development, Cloud Computing, and Embedded Systems.">
+    <meta name="author" content="Ma. Lhycel R. Duhan">
+    <title>Ma. Lhycel R. Duhan | Computer Engineering Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Poppins", "sans-serif"]
+                    },
+                    colors: {
+                        twine: {
+                            50: "#F0F3FA",
+                            100: "#D5DEEF",
+                            200: "#B1C9EF",
+                            300: "#8AAEE0",
+                            400: "#628ECB",
+                            500: "#395886"
+                        },
+                        darkbg: "#0B1120",
+                        darksurface: "#111827"
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-fast': 'float 5s ease-in-out infinite reverse',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) scale(1)' },
+                            '50%': { transform: 'translateY(-20px) scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        ::selection {
+            background: #8AAEE0;
+            color: #0B1120;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F0F3FA;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8AAEE0;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #395886;
+        }
+
+        /* Preloader */
+        #preloader {
+            transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+        }
+
+        /* Scroll Progress */
+        #progress-bar {
+            transform-origin: left;
+            transform: scaleX(0);
+        }
+
+        /* Intersection Observer Reveals */
+        @media (prefers-reduced-motion: no-preference) {
+            .reveal {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .reveal-left { transform: translateX(-40px); }
+            .reveal-right { transform: translateX(40px); }
+            .reveal-scale { transform: scale(0.9); }
+            
+            .reveal.active {
+                opacity: 1;
+                transform: translate(0) scale(1);
+            }
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Card Hover Effects */
+        .hover-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(57, 88, 134, 0.12);
+            border-color: rgba(98, 142, 203, 0.4);
+        }
+        .dark .hover-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(138, 174, 224, 0.3);
+        }
+
+        /* Gradient Text Animation */
+        .animated-gradient-text {
+            background-size: 200% 200%;
+            animation: gradientMove 4s ease infinite;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Typing Cursor */
+        .cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+            color: #628ECB;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Active Nav Link */
+        .nav-link.active-link {
+            color: #628ECB;
+            font-weight: 600;
+        }
+        .nav-link.active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background-color: #628ECB;
+            border-radius: 2px;
+        }
+        .nav-link { position: relative; }
+
+        .nav-shadow {
+            box-shadow: 0 10px 30px rgba(57, 88, 134, 0.08);
+        }
+        .dark .nav-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(138, 174, 224, 0.15);
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        .tag:hover { background: rgba(138, 174, 224, 0.3); }
+        .dark .tag { background: rgba(57, 88, 134, 0.4); }
+        .dark .tag:hover { background: rgba(57, 88, 134, 0.7); }
+        /* 1x Slow Spin (Pre-loading Animation) */
+        @keyframes spinLoading {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .loading-spin {
+            animation: spinLoading 0.6s ease-in-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-twine-50 text-twine-500 dark:bg-darkbg dark:text-twine-50 antialiased overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-twine-50 dark:bg-darkbg flex items-center justify-center">
+        <div class="text-4xl font-extrabold text-twine-500 dark:text-twine-200 animate-pulse-slow tracking-tighter">
+            MLD<span class="text-twine-400">.</span>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-twine-300 to-twine-500 z-[60] w-full transition-transform duration-100 ease-out"></div>
+
+    <!-- Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-twine-50/80 dark:bg-darkbg/80 backdrop-blur-lg border-b border-twine-200/40 dark:border-twine-500/10 transition-all duration-300">
+        <nav class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="h-20 flex items-center justify-between">
+                <a href="#home" class="text-2xl font-bold tracking-tight hover:scale-105 transition-transform">MLD<span class="text-twine-400">.</span></a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-sm font-medium hover:text-twine-400 transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium hover:text-twine-400 transition-colors">About</a>
+                    <a href="#projects" class="nav-link text-sm font-medium hover:text-twine-400 transition-colors">Projects</a>
+                    <a href="#certificates" class="nav-link text-sm font-medium hover:text-twine-400 transition-colors">Certifications</a>
+                    <a href="#contact" class="nav-link text-sm font-medium hover:text-twine-400 transition-colors">Contact</a>
+
+                    <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-full bg-twine-200/50 dark:bg-twine-500/30 hover:bg-twine-300 dark:hover:bg-twine-400 transition-colors">
+                        <svg id="moon-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                        <svg id="sun-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm0 13a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm8-6a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm10.657-4.243a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM7.464 14.657a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zm7.193 1.414a1 1 0 01-1.414 0l-.707-.707a1 1 0 111.414-1.414l.707.707a1 1 0 010 1.414zM7.464 5.343a1 1 0 01-1.414 0l-.707-.707A1 1 0 017.464 3.222l.707.707a1 1 0 010 1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+
+                <div class="md:hidden flex items-center gap-4">
+                    <button id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-full bg-twine-200/50 dark:bg-twine-500/30">
+                        <svg class="w-5 h-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                        <svg class="hidden w-5 h-5 dark:block" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm0 13a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm8-6a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm10.657-4.243a1 1 0 010 1.414l-.707.707a1 1 0 011.414-1.414l.707-.707a1 1 0 011.414 0zM7.464 14.657a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zm7.193 1.414a1 1 0 01-1.414 0l-.707-.707a1 1 0 111.414-1.414l.707.707a1 1 0 010 1.414zM7.464 5.343a1 1 0 01-1.414 0l-.707-.707A1 1 0 017.464 3.222l.707.707a1 1 0 010 1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                    <button id="menu-toggle" type="button" aria-label="Open menu" class="p-2 hover:bg-twine-200/50 dark:hover:bg-twine-500/30 rounded-lg transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-6 border-t border-twine-200/40 dark:border-twine-500/10 mt-2 pt-4">
+                <div class="flex flex-col gap-2 text-center">
+                    <a href="#home" class="mobile-link py-3 rounded-lg hover:bg-twine-200/30 dark:hover:bg-twine-500/20">Home</a>
+                    <a href="#about" class="mobile-link py-3 rounded-lg hover:bg-twine-200/30 dark:hover:bg-twine-500/20">About</a>
+                    <a href="#projects" class="mobile-link py-3 rounded-lg hover:bg-twine-200/30 dark:hover:bg-twine-500/20">Projects</a>
+                    <a href="#certificates" class="mobile-link py-3 rounded-lg hover:bg-twine-200/30 dark:hover:bg-twine-500/20">Certifications</a>
+                    <a href="#contact" class="mobile-link py-3 rounded-lg hover:bg-twine-200/30 dark:hover:bg-twine-500/20">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-6 relative overflow-hidden section-block">
+            <!-- Animated Background Blobs -->
+            <div class="absolute -top-20 -left-20 w-[30rem] h-[30rem] rounded-full bg-twine-300/20 blur-[100px] animate-float-slow pointer-events-none"></div>
+            <div class="absolute top-40 right-0 w-[25rem] h-[25rem] rounded-full bg-twine-400/10 blur-[80px] animate-float-fast pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-5 gap-12 items-center relative z-10">
+                <div class="lg:col-span-3 reveal reveal-left">
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-twine-200/40 dark:bg-twine-500/20 border border-twine-300/30 text-sm font-semibold mb-6 backdrop-blur-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-twine-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-twine-500 dark:bg-twine-300"></span>
+                        </span>
+                        Computer Engineer 
+                    </span>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-6">
+                        Hi, I am
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-twine-500 to-twine-300 dark:from-twine-200 dark:to-twine-400 animated-gradient-text">
+                            Lhycel Duhan
+                        </span>
+                    </h1>
+
+                    <p class="max-w-2xl text-lg md:text-xl text-twine-500/80 dark:text-twine-100/80 leading-relaxed mb-8 h-20 sm:h-auto">
+                        A Computer Engineering student interested in <span id="typewriter" class="cursor font-semibold text-twine-500 dark:text-twine-200"></span>
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#projects" class="group relative px-7 py-3.5 rounded-full bg-twine-500 text-white font-semibold text-center hover:bg-twine-400 transition-all hover:-translate-y-1 shadow-[0_10px_20px_rgba(57,88,134,0.3)] overflow-hidden">
+                            <span class="relative z-10">View My Projects</span>
+                            <div class="absolute inset-0 h-full w-full scale-0 rounded-full transition-all duration-300 ease-out group-hover:scale-100 group-hover:bg-twine-400/30"></div>
+                        </a>
+                        <a href="#contact" class="px-7 py-3.5 rounded-full border-2 border-twine-500 dark:border-twine-300 font-semibold text-center hover:bg-twine-500 hover:text-white dark:hover:bg-twine-300 dark:hover:text-darkbg transition-all hover:-translate-y-1 shadow-sm">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 flex justify-center reveal reveal-right delay-200">
+                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-[22rem] lg:h-[22rem] parallax-element">
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-twine-500 to-twine-300 blur-2xl opacity-40 animate-float-slow"></div>
+                        <div class="relative w-full h-full rounded-full overflow-hidden border-8 border-twine-50/50 dark:border-darkbg/50 shadow-2xl bg-twine-200 dark:bg-twine-500/30 flex items-center justify-center backdrop-blur-md">
+                            <img src="assets/profile.jpg"
+                                 alt="Ma. Lhycel Duhan"
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                                 onerror="this.style.display='none'; document.getElementById('profile-fallback').classList.remove('hidden');">
+                            <div id="profile-fallback" class="hidden text-center px-8">
+                                <p class="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-twine-500 to-twine-300">MLD</p>
+                                <p class="mt-2 text-xs font-medium opacity-70 uppercase tracking-widest">Portfolio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="py-24 px-6 bg-white dark:bg-darksurface section-block relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal reveal-scale">
+                    <p class="text-sm font-semibold uppercase tracking-widest text-twine-400 mb-2">Introduction</p>
+                    <h2 class="text-3xl md:text-5xl font-bold">About Me</h2>
+                    <div class="w-20 h-1.5 bg-twine-400 mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="reveal reveal-left text-lg leading-relaxed space-y-6 text-twine-500/80 dark:text-twine-100/80">
+                        <p>
+                            I am a fourth-year Bachelor of Science in Computer Engineering student at Batangas State University – The National Engineering University, Alangilan Campus.
+                        </p>
+                        <p>
+                            My interests focus on applying software and hardware concepts to build practical and useful technology solutions. I am particularly interested in <strong class="text-twine-500 dark:text-twine-200">Machine Learning using Python</strong>, frontend design, cloud computing, and Git-based development workflows.
+                        </p>
+                        <p>
+                            Through academic projects and laboratory activities, I have gained valuable hands-on experience in software development, data analysis, embedded systems, networking, and technical problem-solving.
+                        </p>
+                    </div>
+
+                    <div class="reveal reveal-right delay-200 grid sm:grid-cols-2 gap-5">
+                        <div class="p-6 rounded-2xl bg-twine-50 dark:bg-darkbg border border-twine-200/50 dark:border-twine-500/20 hover-card group">
+                            <p class="text-4xl font-extrabold text-twine-200 dark:text-twine-500/50 group-hover:text-twine-400 transition-colors">01</p>
+                            <h3 class="font-bold text-lg mt-3 mb-2 text-twine-500 dark:text-white">Machine Learning</h3>
+                            <p class="text-sm opacity-75">Python-based models, data preprocessing, and computer vision.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-twine-50 dark:bg-darkbg border border-twine-200/50 dark:border-twine-500/20 hover-card group delay-100">
+                            <p class="text-4xl font-extrabold text-twine-200 dark:text-twine-500/50 group-hover:text-twine-400 transition-colors">02</p>
+                            <h3 class="font-bold text-lg mt-3 mb-2 text-twine-500 dark:text-white">Frontend Design</h3>
+                            <p class="text-sm opacity-75">Responsive and user-focused modern web interfaces.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-twine-50 dark:bg-darkbg border border-twine-200/50 dark:border-twine-500/20 hover-card group delay-200">
+                            <p class="text-4xl font-extrabold text-twine-200 dark:text-twine-500/50 group-hover:text-twine-400 transition-colors">03</p>
+                            <h3 class="font-bold text-lg mt-3 mb-2 text-twine-500 dark:text-white">Cloud Computing</h3>
+                            <p class="text-sm opacity-75">Cloud platforms, services, and deployment concepts.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-twine-50 dark:bg-darkbg border border-twine-200/50 dark:border-twine-500/20 hover-card group delay-300">
+                            <p class="text-4xl font-extrabold text-twine-200 dark:text-twine-500/50 group-hover:text-twine-400 transition-colors">04</p>
+                            <h3 class="font-bold text-lg mt-3 mb-2 text-twine-500 dark:text-white">Embedded Systems</h3>
+                            <p class="text-sm opacity-75">Hardware integration and microcontrollers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+                <!-- Tools Marquee Style -->
+                <div class="mt-16 reveal overflow-hidden">
+                    <div class="p-8 rounded-3xl bg-gradient-to-br from-twine-500 to-twine-400 text-white shadow-xl">
+                        <h3 class="text-xl font-bold mb-6 text-center">Core Technologies & Tools</h3>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <span class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-medium hover:bg-white/20 transition-colors">Python</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-medium hover:bg-white/20 transition-colors">Java</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-medium hover:bg-white/20 transition-colors">HTML5 & CSS3</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-medium hover:bg-white/20 transition-colors">JavaScript</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-medium hover:bg-white/20 transition-colors">Git & GitHub</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-medium hover:bg-white/20 transition-colors">MySQL</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-medium hover:bg-white/20 transition-colors">Google Colab</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-medium hover:bg-white/20 transition-colors">Jupyter</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-medium hover:bg-white/20 transition-colors">Microsoft Office</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="py-24 px-6 bg-white dark:bg-darksurface section-block relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal reveal-scale">
+                    <h2 class="text-3xl md:text-5xl font-bold">Featured Projects</h2>
+                    <div class="w-20 h-1.5 bg-twine-400 mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Thesis -->
+                    <article class="reveal hover-card rounded-2xl overflow-hidden bg-twine-50 dark:bg-darkbg border border-twine-200/70 dark:border-twine-500/20 flex flex-col group">
+                        <div class="h-48 bg-twine-200 dark:bg-twine-500/30 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-twine-500/20 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="assets/thesis.jpg" alt="Bridge inspection thesis project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.style.display='none';">
+                        </div>
+                        <div class="p-7 flex-grow flex flex-col">
+                            <span class="inline-block self-start px-3 py-1 rounded-full bg-twine-200/60 dark:bg-twine-500/40 text-[10px] font-extrabold tracking-wider mb-4 text-twine-500 dark:text-twine-100">THESIS PROJECT</span>
+                            <h3 class="text-lg font-bold leading-snug mb-3 line-clamp-2">
+                                Drone-Based System for Bridge Cracks and Corrosion via Photogrammetry
+                            </h3>
+                            <p class="text-sm leading-relaxed opacity-75 mb-6 flex-grow">
+                                A computer vision system using DJI Mini 3 imagery to automate structural inspection, detecting and mapping defects.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-auto">
+                                <span class="tag">DJI Mini 3</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">YOLO</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Traffic -->
+                    <article class="reveal delay-100 hover-card rounded-2xl overflow-hidden bg-twine-50 dark:bg-darkbg border border-twine-200/70 dark:border-twine-500/20 flex flex-col group">
+                        <div class="h-48 bg-twine-200 dark:bg-twine-500/30 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-twine-500/20 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="assets/traffic.jpg" alt="Traffic volume forecasting project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.style.display='none';">
+                        </div>
+                        <div class="p-7 flex-grow flex flex-col">
+                            <span class="inline-block self-start px-3 py-1 rounded-full bg-twine-200/60 dark:bg-twine-500/40 text-[10px] font-extrabold tracking-wider mb-4 text-twine-500 dark:text-twine-100">DEEP LEARNING</span>
+                            <h3 class="text-lg font-bold leading-snug mb-3">
+                                Traffic Volume Forecasting Model
+                            </h3>
+                            <p class="text-sm leading-relaxed opacity-75 mb-6 flex-grow">
+                                A robust deep learning model utilizing historical transportation data to predict and forecast future traffic volumes accurately.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-auto">
+                                <span class="tag">Python</span>
+                                <span class="tag">LSTM</span>
+                                <span class="tag">Streamlit</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Rice / Big Data -->
+                    <article class="reveal delay-200 hover-card rounded-2xl overflow-hidden bg-twine-50 dark:bg-darkbg border border-twine-200/70 dark:border-twine-500/20 flex flex-col group">
+                        <div class="h-48 bg-twine-200 dark:bg-twine-500/30 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-twine-500/20 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="assets/rice-leaf.jpg" alt="Rice leaf disease classification" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.style.display='none';">
+                        </div>
+                        <div class="p-7 flex-grow flex flex-col">
+                            <span class="inline-block self-start px-3 py-1 rounded-full bg-twine-200/60 dark:bg-twine-500/40 text-[10px] font-extrabold tracking-wider mb-4 text-twine-500 dark:text-twine-100">ANALYTICS & ML</span>
+                            <h3 class="text-lg font-bold leading-snug mb-3">
+                                Data Analytics & Disease Classification
+                            </h3>
+                            <p class="text-sm leading-relaxed opacity-75 mb-6 flex-grow">
+                                Projects exploring disease classification using CNNs, and big data healthcare analytics pipelines with Spark and XGBoost.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-auto">
+                                <span class="tag">TensorFlow</span>
+                                <span class="tag">Spark</span>
+                                <span class="tag">CNN</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section id="certificates" class="py-24 px-6 relative section-block">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal reveal-scale">
+                    <p class="text-sm font-semibold uppercase tracking-widest text-twine-400 mb-2">Continuous Learning</p>
+                    <h2 class="text-3xl md:text-5xl font-bold">Certifications</h2>
+                    <div class="w-20 h-1.5 bg-twine-400 mx-auto rounded-full mt-6"></div>
+                    <p class="mt-4 opacity-70">A showcase of my professional development and technical upskilling.</p>
+                </div>
+
+                <!-- 13 Certificates Grid -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="certs-container">
+                    <!-- Certificates will be rendered via JS to keep HTML clean -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificate Fullscreen Modal -->
+        <div id="certificate-modal" class="fixed inset-0 z-[100] hidden bg-black/80 backdrop-blur-md p-4 sm:p-6 transition-opacity duration-300 opacity-0" role="dialog" aria-modal="true" aria-labelledby="certificate-modal-title">
+            <div class="relative w-full h-full flex flex-col items-center justify-center max-w-5xl mx-auto">
+                <div class="w-full flex justify-between items-center mb-4">
+                    <h3 id="certificate-modal-title" class="text-white font-semibold text-lg truncate pr-4">Certificate</h3>
+                    <button id="certificate-close" type="button" aria-label="Close certificate" class="w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center hover:bg-white/40 hover:rotate-90 transition-all flex-shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <!-- Interactive PDF Viewer -->
+                <div class="w-full flex-grow bg-twine-50 rounded-xl overflow-hidden shadow-2xl relative">
+                    <!-- Loading indicator for iframe -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-10 h-10 border-4 border-twine-200 border-t-twine-500 rounded-full animate-spin"></div>
+                    </div>
+                    <iframe id="certificate-modal-iframe" src="" class="absolute inset-0 w-full h-full z-10 border-0"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <section id="contact" class="py-24 px-6 bg-gradient-to-br from-twine-500 to-twine-400 text-white relative section-block overflow-hidden">
+            <!-- Decorative Circles -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/3"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-twine-300/20 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4"></div>
+
+            <div class="max-w-4xl mx-auto text-center reveal relative z-10">
+                <p class="text-sm font-semibold uppercase tracking-widest text-twine-100 mb-3">Get In Touch</p>
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">Let's connect.</h2>
+                <p class="max-w-2xl mx-auto text-twine-50/90 leading-relaxed mb-10 text-lg">
+                    I am open to internship, entry-level, project-based, and collaborative opportunities where I can apply my technical skills and continue growing as an engineer.
+                </p>
+
+<!-- Buttons Container -->
+                <div class="flex flex-col items-center gap-6 mt-8">
+                    
+                    <!-- Top Row: 3 Contact Buttons -->
+                    <div class="flex flex-col sm:flex-row justify-center gap-5 w-full">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=duhanlhycel@gmail.com" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full bg-white text-twine-500 font-bold hover:bg-twine-50 hover:scale-105 transition-all shadow-lg flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            Email Me
+                        </a>
+                        <a href="https://github.com/duhanlhycel" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full border-2 border-white/70 font-bold hover:bg-white hover:text-twine-500 transition-all hover:scale-105 flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+                            GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/ma-lhycel-duhan-26791726b/" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full border-2 border-white/70 font-bold hover:bg-white hover:text-twine-500 transition-all hover:scale-105 flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"></path></svg>
+                            LinkedIn
+                        </a>
+                    </div>
+
+                    <!-- Bottom Row: View Resume Button -->
+                    <div class="flex justify-center mt-2 w-full sm:w-auto">
+                        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="px-10 py-4 rounded-full bg-twine-200/20 border-2 border-white text-white font-bold hover:bg-white hover:text-twine-500 transition-all hover:scale-105 shadow-xl flex items-center justify-center gap-2 backdrop-blur-sm w-full sm:w-auto">
+                            <!-- Document Icon -->
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            View Resume
+                        </a>
+                    </div>
+
+                </div>
+        </section>
+
+    </main>
+
+    <footer class="py-8 px-6 bg-darkbg text-center text-twine-200">
+        <p class="text-sm font-medium opacity-80">&copy; <span id="year"></span> Ma. Lhycel Duhan. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Preloader Logic
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.visibility = 'hidden';
+            }, 600);
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.transform = `scaleX(${scrolled / 100})`;
+        });
+
+        // Theme Toggle Logic
+        const root = document.documentElement;
+        const themeToggle = document.getElementById("theme-toggle");
+        const mobileThemeToggle = document.getElementById("mobile-theme-toggle");
+        const moonIcon = document.getElementById("moon-icon");
+        const sunIcon = document.getElementById("sun-icon");
+
+        function updateThemeIcons() {
+            const isDark = root.classList.contains("dark");
+            moonIcon.classList.toggle("hidden", isDark);
+            sunIcon.classList.toggle("hidden", !isDark);
+        }
+
+        function setTheme(theme) {
+            root.classList.toggle("dark", theme === "dark");
+            localStorage.setItem("color-theme", theme);
+            updateThemeIcons();
+        }
+
+        const savedTheme = localStorage.getItem("color-theme");
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && systemDark)) root.classList.add("dark");
+        updateThemeIcons();
+
+        [themeToggle, mobileThemeToggle].forEach(btn => {
+            btn?.addEventListener("click", () => setTheme(root.classList.contains("dark") ? "light" : "dark"));
+        });
+
+        // Mobile Menu
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+        menuToggle?.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Navbar Shadow on Scroll
+        const navbar = document.getElementById("navbar");
+        window.addEventListener("scroll", () => {
+            navbar.classList.toggle("nav-shadow", window.scrollY > 10);
+            if(window.scrollY > 10) {
+                navbar.classList.replace("py-2", "py-0"); // Optional shrinkage
+            }
+        });
+
+        // Scroll Reveal Animations
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+        );
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+        // Active Navigation Link Highlighting
+        const sections = document.querySelectorAll('.section-block');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active-link');
+                }
+            });
+        });
+
+        // Typing Effect
+        const words = ["Machine Learning.", "Frontend Development.", "Cloud Computing.", "Embedded Systems."];
+        let wordIndex = 0, charIndex = 0, isDeleting = false;
+        const typewriterEl = document.getElementById("typewriter");
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+            if (isDeleting) {
+                typewriterEl.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterEl.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 2000; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typeSpeed = 500; // Pause before new word
+            }
+            setTimeout(typeEffect, typeSpeed);
+        }
+        setTimeout(typeEffect, 1500);
+
+// Render Certificates dynamically (Minimalist Row Format)
+        const certificates = [
+            "Prompt Engineering", "Introduction to Computer Systems Servicing", "Installing and Configuring Computer Systems",
+            "Setting Up Computer Networks", "EF SET Certificate", "Introduction to Excel", "Cleaning Data with Generative AI",
+            "Understanding Prompt Engineering", "Supervised Learning with scikit-learn", "Unsupervised Learning in Python",
+            "Introduction to ChatGPT", "Introduction to Git", "Intermediate Git"
+        ];
+        
+        const certContainer = document.getElementById('certs-container');
+        certContainer.className = "grid sm:grid-cols-2 gap-4"; 
+
+        certificates.forEach((cert, index) => {
+            const delay = (index % 4) * 100;
+            const fileName = cert.replace(/\s+/g, '-');
+            
+            // 🔥 Na-update na ang folder patungong "certificates/"
+            const certPath = `certificates/${cert}.pdf`; 
+            
+            const button = document.createElement('button');
+            button.className = `cert-btn reveal delay-${delay} flex items-center justify-between w-full p-5 rounded-xl bg-white dark:bg-darksurface border border-twine-200/70 dark:border-twine-500/20 hover:bg-twine-50 dark:hover:bg-twine-500/30 transition-all hover:-translate-y-1 group text-left shadow-sm hover:shadow-md`;
+            button.setAttribute('data-certificate', certPath);
+            button.setAttribute('data-title', cert);
+            
+            button.innerHTML = `
+                <span class="font-bold text-twine-500 dark:text-twine-50 text-sm md:text-base pr-4">${cert}</span>
+                <div class="w-9 h-9 rounded-full bg-twine-100 dark:bg-twine-500/40 flex items-center justify-center flex-shrink-0 group-hover:bg-twine-500 group-hover:text-white transition-colors">
+                    <!-- Document/File Icon -->
+                    <svg class="cert-icon w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                </div>
+            `;
+            certContainer.appendChild(button);
+
+            if (typeof observer !== 'undefined') {
+                observer.observe(button);
+            }
+        });
+
+        // 1x Slow Spin Loading Animation kapag kinlik
+        document.querySelectorAll('.cert-btn').forEach(button => {
+            button.addEventListener("click", function() {
+                const icon = this.querySelector('.cert-icon');
+                
+                // Idagdag ang mabagal na spin class
+                icon.classList.add('loading-spin');
+                
+                // Maghintay ng 600ms bago mag-open ang fullscreen PDF
+                setTimeout(() => {
+                    icon.classList.remove('loading-spin');
+                    openCertificate(this.getAttribute("data-certificate"), this.getAttribute("data-title"));
+                }, 600);
+            });
+        });
+
+        // Certificate PDF Modal Logic
+        const certificateModal = document.getElementById("certificate-modal");
+        const certificateModalIframe = document.getElementById("certificate-modal-iframe");
+        const certificateModalTitle = document.getElementById("certificate-modal-title");
+        const certificateClose = document.getElementById("certificate-close");
+
+        function openCertificate(pdfPath, title) {
+            certificateModalIframe.src = pdfPath;
+            certificateModalTitle.textContent = title;
+            certificateModal.classList.remove("hidden");
+            // small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                certificateModal.classList.remove("opacity-0");
+                certificateModal.classList.add("opacity-100");
+            }, 10);
+            document.body.classList.add("overflow-hidden");
+        }
+
+function closeCertificate() {
+            // Direktang itatago ang modal para walang delay o bug
+            certificateModal.classList.add("hidden");
+            certificateModal.classList.remove("opacity-100");
+            certificateModal.classList.add("opacity-0");
+            
+            // Tatanggalin ang source ng iframe at ibabalik ang scroll sa page
+            certificateModalIframe.src = "";
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        // I-attach ang event listener sa X button
+        certificateClose.addEventListener("click", closeCertificate);
+
+        // Isara rin kapag kinlik ang dark background sa labas ng PDF
+        certificateModal.addEventListener("click", event => {
+            if (event.target === certificateModal) {
+                closeCertificate();
+            }
+        });
+
+        // Isara gamit ang Escape key sa keyboard
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !certificateModal.classList.contains("hidden")) {
+                closeCertificate();
+            }
+        });
+
+        // Subtle Parallax on Mouse Move
+        document.addEventListener("mousemove", (e) => {
+            if(window.innerWidth > 768) {
+                const elements = document.querySelectorAll(".parallax-element");
+                const mouseX = e.clientX / window.innerWidth - 0.5;
+                const mouseY = e.clientY / window.innerHeight - 0.5;
+                
+                elements.forEach(el => {
+                    el.style.transform = `translate(${mouseX * 20}px, ${mouseY * 20}px)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
