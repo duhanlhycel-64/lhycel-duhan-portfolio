@@ -1,0 +1,1098 @@
+/* =========================================================
+   1. BASE, OUTER VIEWPORT & BOXED SITE FRAME
+   ========================================================= */
+body {
+    font-family: "Poppins", sans-serif;
+    color: #F8FAFC;
+    /* Outer backdrop visible on left & right margins on wide screens */
+    background-color: #dbeafe;
+    background-image: radial-gradient(#93c5fd 1px, transparent 1px);
+    background-size: 20px 20px;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Main Boxed Container (Centered at 1120px, proportional on resize/mobile) */
+.site-frame {
+    max-width: 1120px;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: url('../assets/BG.png') repeat-y center top;
+    background-size: 100% auto;
+    box-shadow: 0 0 40px rgba(38, 51, 84, 0.22);
+    border-left: 2px solid rgba(255, 255, 255, 0.85);
+    border-right: 2px solid rgba(255, 255, 255, 0.85);
+    position: relative;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: #00ACC1;
+    color: #0F172A;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0F172A; }
+::-webkit-scrollbar-thumb { background: #00ACC1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #26C6DA; }
+
+/* =========================================================
+   2. TYPOGRAPHY & BRAND LOGO
+   ========================================================= */
+.font-cinzel { font-family: "Cinzel", serif; font-optical-sizing: auto; }
+.font-pinyon { font-family: "Pinyon Script", cursive; }
+.font-andada { font-family: "Andada Pro", serif; font-optical-sizing: auto; }
+.font-pixel { font-family: "Pixelify Sans", sans-serif; }
+
+.font-shantell {
+    font-family: "Shantell Sans", cursive;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "BNCE" 0, "INFM" 0, "SPAC" 0;
+}
+
+.mlrd-logo {
+    color: #f6559d;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 2.2rem;
+    -webkit-text-stroke: 1.5px #ffffff;
+    text-stroke: 1.5px #ffffff;
+    letter-spacing: 2px;
+}
+
+.animated-gradient-text {
+    background: linear-gradient(135deg, #f1a1c5, #f6559d, #d30d66);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gradientMove 4s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.cursor::after {
+    content: '|';
+    animation: blink 1s step-start infinite;
+    color: #d30d66;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* =========================================================
+   3. PRELOADER, PROGRESS BAR & NAVBAR
+   ========================================================= */
+#preloader {
+    transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+}
+
+#progress-bar {
+    transform-origin: left;
+    transform: scaleX(0);
+}
+
+.nav-shadow {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================================
+   4. HERO CARD & Y2K CARDS / ASSETS
+   ========================================================= */
+/* Glossy Blue Y2K Hero Window Card */
+/* White Frosted Glass Hero Card with Animated Glowing Border */
+.glass-glow-card {
+    position: relative;
+    border-radius: 1.75rem;
+    background-color: rgba(255, 255, 255, 0.62);
+    background-image:
+        radial-gradient(at 10% 15%, rgba(255, 255, 255, 0.9) 0px, transparent 60%),
+        radial-gradient(at 90% 85%, rgba(252, 231, 243, 0.75) 0px, transparent 65%),
+        radial-gradient(at 15% 85%, rgba(224, 242, 254, 0.75) 0px, transparent 65%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+        0 12px 32px rgba(219, 39, 119, 0.12),
+        inset 0 2px 12px rgba(255, 255, 255, 0.9);
+    z-index: 1;
+}
+
+.glass-glow-card .card__border {
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    inset: -2px;
+    border-radius: 1.85rem;
+    padding: 2px;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+}
+
+.glass-glow-card .card__border::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 12rem;
+    background-image: linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0) 0%,
+        #f472b6 35%,
+        #c084fc 65%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform-origin: center;
+    animation: borderGlowRotate 6s linear infinite;
+}
+
+@keyframes borderGlowRotate {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+.custom-card {
+    background: url('../assets/Card.png') no-repeat center center;
+    background-size: 100% 100%;
+    border-radius: 1.5rem;
+    color: #0F172A !important;
+    transition: all 0.3s ease;
+}
+
+.long-card {
+    background: url('../assets/Card2.png') no-repeat center center;
+    background-size: 100% 100%;
+    border-radius: 1.5rem;
+    color: #0F172A !important;
+    transition: all 0.3s ease;
+}
+
+.project-card {
+    background: url('../assets/Card3.png') no-repeat center center;
+    background-size: 100% 100%;
+    border-radius: 1.5rem;
+    color: #0F172A !important;
+    transition: all 0.3s ease;
+}
+
+.mobile-tech-card {
+    background: url('../assets/Card4.png') no-repeat center center;
+    background-size: 100% 100%;
+    border-radius: 1.5rem;
+    color: #0F172A !important;
+    transition: all 0.3s ease;
+}
+
+.end-scallop-card {
+    background: url('../assets/endcard.png') no-repeat center center;
+    background-size: 100% 100%;
+}
+
+@media (min-width: 640px) {
+    .end-scallop-card {
+        background-size: contain;
+    }
+}
+
+.custom-card h2, .custom-card h3, .custom-card p, .custom-card span,
+.long-card h2, .long-card h3, .long-card p, .long-card span,
+.project-card h2, .project-card h3, .project-card p, .project-card span,
+.mobile-tech-card h3, .mobile-tech-card span {
+    color: #0F172A !important;
+}
+
+.custom-card:hover, .long-card:hover, .project-card:hover {
+    transform: translateY(-4px);
+}
+
+/* About Note & Skill Ticket Cards (Actual <img> wrappers) */
+.about-note-card {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    color: #0F172A !important;
+    transition: transform 0.3s ease;
+}
+
+.about-note-card p,
+.about-note-card strong {
+    color: #0F172A !important;
+}
+
+.about-note-card:hover {
+    transform: translateY(-4px);
+}
+
+.skill-ticket-card {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+    margin: 0 auto;
+    color: #0F172A !important;
+    transition: transform 0.3s ease;
+}
+
+.skill-ticket-card p,
+.skill-ticket-card h3 {
+    color: #0F172A !important;
+}
+
+.skill-ticket-card:hover {
+    transform: translateY(-4px);
+}
+
+/* =========================================================
+   5. TAGS & FROSTED PILLS
+   ========================================================= */
+.custom-tag {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(15, 23, 42, 0.2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #0F172A !important;
+    transition: background 0.3s ease;
+}
+
+.custom-tag:hover {
+    background: rgba(15, 23, 42, 0.22);
+}
+
+/* Semi-Transparent White Frosted Pill Tags */
+.white-tech-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    color: #0F172A !important;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.white-tech-tag:hover {
+    background: rgba(255, 255, 255, 0.88);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+/* =========================================================
+   6. Y2K PASTEL 16x2 LCD HARDWARE DISPLAY MODULE
+   ========================================================= */
+.lcd-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+@media (min-width: 1024px) {
+    .lcd-wrapper {
+        transform: scale(0.86);
+        transform-origin: center center;
+    }
+}
+
+/* Pastel Pink PCB Board */
+.lcd-pcb {
+    width: 280px;
+    background: linear-gradient(155deg, #fce7f3 0%, #f9a8d4 100%);
+    border: 2.5px solid #263354;
+    border-radius: 18px;
+    padding: 12px 14px 13px;
+    box-shadow:
+        0 10px 22px rgba(38, 51, 84, 0.16),
+        0 3px 0 #263354,
+        inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.lcd-pcb:hover {
+    transform: translateY(-3px);
+}
+
+/* Top 16-Pin Solder Header Row */
+.pin-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6px 8px;
+}
+
+.solder-pin {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fffdf0;
+    border: 1.5px solid #263354;
+    box-shadow: inset 0 0 0 2px #3a2c86;
+}
+
+.pcb-silkscreen {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #831843;
+    letter-spacing: 0.5px;
+}
+
+/* Navy & Cream LCD Bezel */
+.lcd-bezel {
+    background: #263354;
+    border: 2px solid #fffdf0;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Glowing Sky-Blue LCD Screen (Default) */
+.lcd-screen {
+    position: relative;
+    background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%);
+    border: 2px solid #0284c7;
+    border-radius: 7px;
+    padding: 8px 10px;
+    overflow: hidden;
+    box-shadow:
+        inset 0 3px 8px rgba(38, 51, 84, 0.25),
+        0 0 14px rgba(125, 211, 252, 0.65);
+    transition: all 0.35s ease;
+}
+
+/* Pastel Pink Backlight Mode */
+.lcd-screen.pink-backlight {
+    background: linear-gradient(180deg, #fbcfe8 0%, #f472b6 100%);
+    border-color: #db2777;
+    box-shadow:
+        inset 0 3px 8px rgba(131, 24, 67, 0.25),
+        0 0 14px rgba(244, 114, 182, 0.65);
+}
+
+/* Subtle Dot-Matrix Grid Overlay */
+.lcd-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(38, 51, 84, 0.14) 1px, transparent 1px);
+    background-size: 3px 3px;
+    pointer-events: none;
+}
+
+.lcd-line-1 {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e293b;
+    letter-spacing: 0.8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+@keyframes blinkBlock {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.lcd-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 11px;
+    background: #1e293b;
+    vertical-align: middle;
+    margin-left: 2px;
+    animation: blinkBlock 0.9s infinite;
+}
+
+.lcd-marquee-window {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 1px dashed rgba(30, 41, 59, 0.22);
+    padding-top: 4px;
+}
+
+@keyframes lcdScroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+.lcd-marquee-track {
+    display: inline-flex;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+    animation: lcdScroll 9s linear infinite;
+}
+
+.lcd-marquee-track.paused {
+    animation-play-state: paused;
+}
+
+.lcd-marquee-track span {
+    padding-right: 24px;
+}
+
+.pcb-footer {
+    margin-top: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+}
+
+.pcb-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.tactile-btn {
+    background: #fffdf0;
+    color: #263354;
+    border: 1.5px solid #263354;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #263354;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+}
+
+.tactile-btn:hover {
+    background: #e0f2fe;
+}
+
+.tactile-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 #263354;
+}
+
+.pwr-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: #831843;
+}
+
+.pwr-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38bdf8;
+    border: 1.5px solid #263354;
+    box-shadow: 0 0 6px #38bdf8;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lcd-caption {
+    font-family: "Shantell Sans", cursive;
+    font-size: 11.5px;
+    font-style: italic;
+    font-weight: 600;
+    color: #9d174d;
+    background: rgba(255, 253, 240, 0.85);
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1.5px dashed #f472b6;
+}
+
+
+/* =========================================================
+   7. SCROLL REVEAL ANIMATIONS
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-left { transform: translateX(-20px); }
+    .reveal-right { transform: translateX(20px); }
+    .reveal-scale { transform: scale(0.95); }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translate(0) scale(1);
+    }
+}
+
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+
+/* ============================================================================
+   8. PASTEL Y2K 2-TAB CODE & OUTPUT EDITOR + MINI SKILL WINDOWS
+   ============================================================================ */
+.y2k-editor-card {
+    background: #e0f2fe;
+    border: 2.5px solid #263354;
+    border-radius: 14px;
+    box-shadow: 5px 5px 0px #f472b6;
+    overflow: hidden;
+}
+
+.y2k-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    background: linear-gradient(90deg, #f9a8d4 0%, #bae6fd 100%);
+    padding: 8px 12px 0 10px;
+    border-bottom: 2px solid #263354;
+}
+
+.y2k-editor-tabs {
+    display: flex;
+    gap: 5px;
+}
+
+.y2k-tab-btn {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    background: #fce7f3;
+    color: #9d174d;
+    border: 2px solid #263354;
+    border-bottom: none;
+    border-radius: 9px 9px 0 0;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.y2k-tab-btn:hover {
+    background: #fff5f9;
+}
+
+.y2k-tab-btn.active {
+    background: #fffdf0;
+    color: #db2777;
+    position: relative;
+    top: 2px;
+    padding-bottom: 7px;
+}
+
+.y2k-header-badge {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #263354;
+    background: rgba(255, 253, 240, 0.75);
+    border: 1.5px solid #263354;
+    border-radius: 9999px;
+    padding: 1px 9px;
+    margin-bottom: 6px;
+}
+
+.y2k-editor-body {
+    display: flex;
+    background: #fffdf0;
+    min-height: 255px;
+}
+
+.y2k-editor-body.hidden {
+    display: none;
+}
+
+.y2k-code-gutter {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 8px;
+    background: #fce7f3;
+    border-right: 1.5px dashed #f472b6;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    line-height: 20px;
+    color: #db2777;
+    user-select: none;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.y2k-code-gutter span {
+    display: block;
+    height: 20px;
+    line-height: 20px;
+}
+
+.y2k-code-area {
+    padding: 14px 16px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    line-height: 20px;
+    color: #263354;
+    word-break: break-word;
+}
+
+.y2k-code-area p {
+    margin: 0;
+    line-height: 20px;
+}
+
+
+/* Pastel Y2K Syntax Highlighting Colors */
+.y2k-comment {
+    color: #0d9488; /* Soft Mint Teal */
+    font-style: italic;
+}
+.y2k-keyword {
+    color: #0284c7; /* Sky-Royal Blue */
+    font-weight: 700;
+}
+.y2k-var {
+    color: #db2777; /* Bubblegum Rose Pink */
+    font-weight: 700;
+}
+.y2k-tag {
+    color: #7c3aed; /* Soft Lavender Purple */
+    font-weight: 700;
+}
+.y2k-func {
+    color: #be185d; /* Deep Berry Pink */
+    font-weight: 700;
+}
+.y2k-string {
+    color: #475569; /* Cool Slate Gray */
+}
+
+.y2k-output-area {
+    padding: 14px 16px;
+    text-align: justify;
+}
+
+.y2k-editor-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #bae6fd;
+    border-top: 2px solid #263354;
+    padding: 5px 12px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    color: #263354;
+}
+
+.y2k-copy-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fffdf0;
+    color: #db2777;
+    border: 1.5px solid #263354;
+    border-radius: 9999px;
+    padding: 2px 10px;
+    font-weight: 700;
+    font-size: 10.5px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px #f472b6;
+    transition: transform 0.1s ease;
+}
+
+.y2k-copy-pill:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px #f472b6;
+}
+
+/* Mini Window Cards for 01-04 Skills */
+.y2k-mini-card {
+    background: #fffdf0;
+    border: 2px solid #263354;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0px #93c5fd;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.y2k-mini-card:hover {
+    transform: translateY(-3px);
+}
+
+.y2k-mini-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 10px;
+    border-bottom: 2px solid #263354;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+}
+/* ============================================================================
+   HERO Y2K WINDOW OVERRIDE (Rounded Corners + Rotating Glowing Border)
+   ============================================================================ */
+/* ============================================================================
+   HERO Y2K WINDOW + OUTER SPINNING PINK GLOW
+   ============================================================================ */
+.glass-glow-card.y2k-hero-window {
+    position: relative !important;
+    background: transparent !important;
+    padding: 0 !important;
+    border: 2.5px solid #263354 !important;
+    border-radius: 18px !important;
+    overflow: visible !important;
+    box-shadow: 0 0 22px rgba(244, 114, 182, 0.45) !important;
+}
+
+.glass-glow-card.y2k-hero-window::before {
+    display: none !important;
+}
+
+.glass-glow-card.y2k-hero-window .card__border {
+    inset: -4px !important;
+    border-radius: 21px !important;
+    z-index: -1 !important;
+    filter: blur(6px);
+    opacity: 0.9;
+}
+/* ============================================================================
+   9. Y2K PASTEL FOLDER CARDS (FEATURED PROJECTS)
+   ============================================================================ */
+.y2k-folder-wrap {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+}
+
+.y2k-folder-wrap:hover {
+    transform: translateY(-4px);
+}
+
+.y2k-folder-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    border: 2.5px solid #263354;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    position: relative;
+    z-index: 2;
+    margin-bottom: -2px;
+}
+
+.y2k-folder-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background: #fffdf0;
+    border: 2.5px solid #263354;
+    border-radius: 0 14px 14px 14px;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease;
+}
+
+.y2k-proj-tag {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border: 1.5px solid #263354;
+    border-radius: 9999px;
+}
+
+/* ============================================================================
+   10. VS CODE FOLDER TREE EXPLORER (CERTIFICATES)
+   ============================================================================ */
+.tree-container,
+.tree-container ul,
+.tree-item {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tree-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tree-container ul ul {
+    margin-left: 11px;
+    padding-left: 11px;
+    border-left: 1.5px solid #cbd5e1;
+}
+
+.tree-item {
+    position: relative;
+    margin-top: 3px;
+}
+
+.tree-container ul ul .tree-item::before {
+    content: "";
+    position: absolute;
+    left: -11px;
+    top: 14px;
+    width: 11px;
+    height: 1.5px;
+    background-color: #cbd5e1;
+}
+
+.tree-label,
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #263354;
+    text-decoration: none;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-height: 28px;
+}
+
+.file-item > span:first-of-type {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tree-label:hover,
+.file-item:hover {
+    background-color: #fce7f3;
+}
+
+.file-item.is-selected {
+    background-color: #fbcfe8;
+    color: #be185d;
+    border: 1.5px solid #263354;
+    box-shadow: 2px 2px 0px #f472b6;
+}
+
+.tree-container .icon {
+    width: 15px;
+    height: 15px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.tree-label .icon {
+    color: #0284c7;
+}
+
+.file-item.is-selected .icon {
+    color: #db2777;
+}
+
+.folder-open-icon {
+    display: none;
+}
+.folder-closed-icon {
+    display: block;
+}
+
+.tree-toggle:checked ~ .tree-label .folder-open-icon {
+    display: block;
+}
+.tree-toggle:checked ~ .tree-label .folder-closed-icon {
+    display: none;
+}
+
+.tree-toggle {
+    display: none;
+}
+
+.tree-children-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease-in-out;
+}
+
+.tree-children {
+    overflow: hidden;
+}
+
+.tree-toggle:checked ~ .tree-children-wrapper {
+    grid-template-rows: 1fr;
+}
+
+/* ============================================================================
+   11. BLOCK-BUILT LD PRELOADER (GRID ASSEMBLY)
+   ============================================================================ */
+.ld-assembly {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 18px;
+}
+
+.ld-letters {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 4vw, 22px);
+    animation: ldFloat 2.4s ease-in-out infinite;
+    will-change: transform;
+}
+
+.ld-grid {
+    --tile: clamp(18px, 5vw, 22px);
+    display: grid;
+    grid-template-columns: repeat(3, var(--tile));
+    grid-template-rows: repeat(3, var(--tile));
+    gap: 5px;
+}
+
+.ld-grid .b {
+    width: var(--tile);
+    height: var(--tile);
+    border-radius: 5px;
+}
+
+.ld-grid .b.off {
+    background: transparent;
+}
+
+.ld-grid .b.on {
+    border: 2px solid #263354;
+    box-shadow: 2.5px 2.5px 0px #263354;
+    animation: ldTilePop 1.6s ease-in-out infinite;
+    will-change: transform;
+}
+
+.c-sky    { background: #99D2E4; }
+.c-pink   { background: #f472b6; }
+.c-yellow { background: #FFF5A5; }
+
+.d1 { animation-delay: 0.00s; }
+.d2 { animation-delay: 0.10s; }
+.d3 { animation-delay: 0.20s; }
+.d4 { animation-delay: 0.30s; }
+.d5 { animation-delay: 0.40s; }
+.d6 { animation-delay: 0.50s; }
+.d7 { animation-delay: 0.60s; }
+
+.ld-shadow {
+    width: clamp(120px, 38vw, 156px);
+    height: 10px;
+    margin-top: 14px;
+    border-radius: 9999px;
+    background: rgba(38, 51, 84, 0.22);
+    filter: blur(4px);
+    animation: ldShadowSync 2.4s ease-in-out infinite;
+}
+
+@keyframes ldFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes ldTilePop {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.12); }
+    70% { transform: scale(0.95); }
+}
+
+@keyframes ldShadowSync {
+    0%, 100% { width: 156px; opacity: 0.24; }
+    50% { width: 112px; opacity: 0.13; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tree-children-wrapper,
+    .tree-label,
+    .file-item,
+    .ld-letters,
+    .ld-grid .b.on,
+    .ld-shadow {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+.cert-explorer,
+#cert-explorer-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+
+.cert-explorer .file-item,
+.cert-explorer .tree-label {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .cert-explorer-header,
+  .cert-explorer-status {
+    gap: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 11px;
+  }
+  .cert-explorer-status span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+}
+.contact-links,
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.contact-links > a,
+.contact-links > button,
+.contact-actions > a,
+.contact-actions > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  text-align: center;
+  box-sizing: border-box;
+}
