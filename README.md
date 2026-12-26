@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Pastel Pink & Sky Blue Capsule Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:f9a8d4,50:bae6fd,100:f472b6&height=210&section=header&text=Ma.%20Lhycel%20R.%20Duhan&fontSize=38&fontColor=263354&fontAlignY=38&desc=%20Personal%20Portfolio%20%E2%9C%A7%20Computer%20Engineering&descAlignY=58&descSize=16" width="100%" alt="MLRD Portfolio Banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:f9a8d4,50:bae6fd,100:f472b6&height=210&section=header&text=Ma.%20Lhycel%20R.%20Duhan&fontSize=38&fontColor=263354&fontAlignY=38&desc=Computer%20Engineer&descAlignY=58&descSize=16" width="100%" alt="MLRD Portfolio Banner"/>
 
 <!-- Typing SVG Subtitle -->
 <a href="https://github.com/duhanlhycel-64/lhycel-duhan-portfolio">
@@ -15,7 +15,6 @@
   <img src="https://img.shields.io/badge/HTML5-bae6fd?style=for-the-badge&logo=html5&logoColor=263354" alt="HTML5"/>
   <img src="https://img.shields.io/badge/Tailwind_CSS-f9a8d4?style=for-the-badge&logo=tailwindcss&logoColor=263354" alt="Tailwind CSS"/>
   <img src="https://img.shields.io/badge/JavaScript-bae6fd?style=for-the-badge&logo=javascript&logoColor=263354" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/Deployed_on-Vercel-f9a8d4?style=for-the-badge&logo=vercel&logoColor=263354" alt="Vercel"/>
 </p>
 
 </div>
