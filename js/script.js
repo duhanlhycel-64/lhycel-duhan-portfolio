@@ -326,7 +326,6 @@ const certFolders = [
         files: [
             "Supervised Learning with scikit-learn",
             "Unsupervised Learning in Python",
-            "Prompt Engineering",
             "Cleaning Data with Generative AI",
             "Understanding Prompt Engineering",
             "Introduction to ChatGPT",
@@ -343,7 +342,19 @@ const certFolders = [
         files: [
             "Introduction to Computer Systems Servicing",
             "Installing and Configuring Computer Systems",
-            "Setting Up Computer Networks"
+            "Setting Up Computer Networks",
+            "Setting Up Computer Servers",
+            "Maintaining Computer Systems and Networks",
+            "Fundamentals of Artificial Intelligence"
+        ]
+    },
+    {
+        id: "folder-netacad",
+        name: "net-acad",
+        issuer: "Cisco Networking Academy",
+        open: false,
+        files: [
+            "Prompt Engineering"
         ]
     },
     {
@@ -356,6 +367,7 @@ const certFolders = [
         ]
     }
 ];
+
 
 const folderClosedSvg = `<svg class="icon folder-closed-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 2H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path></svg>`;
 const folderOpenSvg = `<svg class="icon folder-open-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 2H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path><path d="M2 10h20"></path></svg>`;
