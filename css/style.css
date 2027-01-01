@@ -1,10 +1,9 @@
-/* =========================================================
+/* ============================================================================
    1. BASE, OUTER VIEWPORT & BOXED SITE FRAME
-   ========================================================= */
+   ============================================================================ */
 body {
     font-family: "Poppins", sans-serif;
     color: #F8FAFC;
-    /* Outer backdrop visible on left & right margins on wide screens */
     background-color: #dbeafe;
     background-image: radial-gradient(#93c5fd 1px, transparent 1px);
     background-size: 20px 20px;
@@ -13,7 +12,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Main Boxed Container (Centered at 1120px, proportional on resize/mobile) */
 .site-frame {
     max-width: 1120px;
     width: 100%;
@@ -33,18 +31,43 @@ body {
     color: #0F172A;
 }
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #0F172A; }
-::-webkit-scrollbar-thumb { background: #00ACC1; border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: #26C6DA; }
+::-webkit-scrollbar {
+    width: 8px;
+}
 
-/* =========================================================
+::-webkit-scrollbar-track {
+    background: #0F172A;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00ACC1;
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #26C6DA;
+}
+
+/* ============================================================================
    2. TYPOGRAPHY & BRAND LOGO
-   ========================================================= */
-.font-cinzel { font-family: "Cinzel", serif; font-optical-sizing: auto; }
-.font-pinyon { font-family: "Pinyon Script", cursive; }
-.font-andada { font-family: "Andada Pro", serif; font-optical-sizing: auto; }
-.font-pixel { font-family: "Pixelify Sans", sans-serif; }
+   ============================================================================ */
+.font-cinzel {
+    font-family: "Cinzel", serif;
+    font-optical-sizing: auto;
+}
+
+.font-pinyon {
+    font-family: "Pinyon Script", cursive;
+}
+
+.font-andada {
+    font-family: "Andada Pro", serif;
+    font-optical-sizing: auto;
+}
+
+.font-pixel {
+    font-family: "Pixelify Sans", sans-serif;
+}
 
 .font-shantell {
     font-family: "Shantell Sans", cursive;
@@ -82,11 +105,13 @@ body {
     color: #d30d66;
 }
 
-@keyframes blink { 50% { opacity: 0; } }
+@keyframes blink {
+    50% { opacity: 0; }
+}
 
-/* =========================================================
+/* ============================================================================
    3. PRELOADER, PROGRESS BAR & NAVBAR
-   ========================================================= */
+   ============================================================================ */
 #preloader {
     transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
 }
@@ -100,11 +125,10 @@ body {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-/* =========================================================
-   4. HERO CARD & Y2K CARDS / ASSETS
-   ========================================================= */
-/* Glossy Blue Y2K Hero Window Card */
-/* White Frosted Glass Hero Card with Animated Glowing Border */
+/* ============================================================================
+   4. HERO WINDOW & Y2K CARD ASSETS
+   ============================================================================ */
+/* Frosted Glass Base & Animated Glowing Border */
 .glass-glow-card {
     position: relative;
     border-radius: 1.75rem;
@@ -129,6 +153,9 @@ body {
     border-radius: 1.85rem;
     padding: 2px;
     -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -164,7 +191,64 @@ body {
     }
 }
 
+/* Hero Y2K Window Overrides (Outer Spinning Pink Glow, Cream Body, Clean Bottom Edge) */
+.glass-glow-card.y2k-hero-window {
+    position: relative !important;
+    background: transparent !important;
+    background-image: none !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border: none !important;
+    border-radius: 18px !important;
+    overflow: visible !important;
+    box-shadow: 0 0 24px rgba(244, 114, 182, 0.45) !important;
+}
 
+.glass-glow-card.y2k-hero-window div:not(.card__border) {
+    box-shadow: none !important;
+}
+
+.glass-glow-card.y2k-hero-window > div:not(.card__border) {
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: #fffdf0 !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+}
+
+.glass-glow-card.y2k-hero-window > div:not(.card__border) > div:last-child {
+    margin-bottom: 0 !important;
+}
+
+.glass-glow-card.y2k-hero-window::before,
+.glass-glow-card.y2k-hero-window::after {
+    display: none !important;
+}
+
+.glass-glow-card.y2k-hero-window .card__border {
+    inset: -3.5px !important;
+    padding: 3.5px !important;
+    border-radius: 21px !important;
+    z-index: 10 !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+.glass-glow-card.y2k-hero-window .card__border::before {
+    background-image: linear-gradient(
+        0deg,
+        rgba(244, 114, 182, 0.15) 0%,
+        #f472b6 35%,
+        #ec4899 55%,
+        #c084fc 80%,
+        rgba(244, 114, 182, 0.15) 100%
+    ) !important;
+}
+
+
+/* Custom Decorative Background Cards */
 .custom-card {
     background: url('../assets/Card.png') no-repeat center center;
     background-size: 100% 100%;
@@ -198,12 +282,13 @@ body {
 }
 
 .end-scallop-card {
-    background: url('../assets/endcard.png') no-repeat center center;
+    background: url('../assets/endcard1.png') no-repeat center center;
     background-size: 100% 100%;
 }
 
 @media (min-width: 640px) {
     .end-scallop-card {
+        background: url('../assets/endcard.png') no-repeat center center;
         background-size: contain;
     }
 }
@@ -215,11 +300,13 @@ body {
     color: #0F172A !important;
 }
 
-.custom-card:hover, .long-card:hover, .project-card:hover {
+.custom-card:hover,
+.long-card:hover,
+.project-card:hover {
     transform: translateY(-4px);
 }
 
-/* About Note & Skill Ticket Cards (Actual <img> wrappers) */
+/* About Note & Skill Ticket Image Wrappers */
 .about-note-card {
     position: relative;
     width: 100%;
@@ -256,9 +343,9 @@ body {
     transform: translateY(-4px);
 }
 
-/* =========================================================
+/* ============================================================================
    5. TAGS & FROSTED PILLS
-   ========================================================= */
+   ============================================================================ */
 .custom-tag {
     display: inline-block;
     padding: 0.3rem 0.7rem;
@@ -275,7 +362,6 @@ body {
     background: rgba(15, 23, 42, 0.22);
 }
 
-/* Semi-Transparent White Frosted Pill Tags */
 .white-tech-tag {
     display: inline-flex;
     align-items: center;
@@ -296,9 +382,9 @@ body {
     box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
 }
 
-/* =========================================================
+/* ============================================================================
    6. Y2K PASTEL 16x2 LCD HARDWARE DISPLAY MODULE
-   ========================================================= */
+   ============================================================================ */
 .lcd-wrapper {
     display: flex;
     flex-direction: column;
@@ -313,7 +399,6 @@ body {
     }
 }
 
-/* Pastel Pink PCB Board */
 .lcd-pcb {
     width: 280px;
     background: linear-gradient(155deg, #fce7f3 0%, #f9a8d4 100%);
@@ -332,7 +417,6 @@ body {
     transform: translateY(-3px);
 }
 
-/* Top 16-Pin Solder Header Row */
 .pin-header-row {
     display: flex;
     justify-content: space-between;
@@ -357,7 +441,6 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* Navy & Cream LCD Bezel */
 .lcd-bezel {
     background: #263354;
     border: 2px solid #fffdf0;
@@ -366,7 +449,6 @@ body {
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
-/* Glowing Sky-Blue LCD Screen (Default) */
 .lcd-screen {
     position: relative;
     background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%);
@@ -380,7 +462,6 @@ body {
     transition: all 0.35s ease;
 }
 
-/* Pastel Pink Backlight Mode */
 .lcd-screen.pink-backlight {
     background: linear-gradient(180deg, #fbcfe8 0%, #f472b6 100%);
     border-color: #db2777;
@@ -389,7 +470,6 @@ body {
         0 0 14px rgba(244, 114, 182, 0.65);
 }
 
-/* Subtle Dot-Matrix Grid Overlay */
 .lcd-screen::after {
     content: "";
     position: absolute;
@@ -527,19 +607,27 @@ body {
     border: 1.5px dashed #f472b6;
 }
 
-
-/* =========================================================
+/* ============================================================================
    7. SCROLL REVEAL ANIMATIONS
-   ========================================================= */
+   ============================================================================ */
 @media (prefers-reduced-motion: no-preference) {
     .reveal {
         opacity: 0;
         transform: translateY(20px);
         transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .reveal-left { transform: translateX(-20px); }
-    .reveal-right { transform: translateX(20px); }
-    .reveal-scale { transform: scale(0.95); }
+
+    .reveal-left {
+        transform: translateX(-20px);
+    }
+
+    .reveal-right {
+        transform: translateX(20px);
+    }
+
+    .reveal-scale {
+        transform: scale(0.95);
+    }
 
     .reveal.active {
         opacity: 1;
@@ -659,30 +747,34 @@ body {
     line-height: 20px;
 }
 
-
-/* Pastel Y2K Syntax Highlighting Colors */
+/* Syntax Highlighting Colors */
 .y2k-comment {
-    color: #0d9488; /* Soft Mint Teal */
+    color: #0d9488;
     font-style: italic;
 }
+
 .y2k-keyword {
-    color: #0284c7; /* Sky-Royal Blue */
+    color: #0284c7;
     font-weight: 700;
 }
+
 .y2k-var {
-    color: #db2777; /* Bubblegum Rose Pink */
+    color: #db2777;
     font-weight: 700;
 }
+
 .y2k-tag {
-    color: #7c3aed; /* Soft Lavender Purple */
+    color: #7c3aed;
     font-weight: 700;
 }
+
 .y2k-func {
-    color: #be185d; /* Deep Berry Pink */
+    color: #be185d;
     font-weight: 700;
 }
+
 .y2k-string {
-    color: #475569; /* Cool Slate Gray */
+    color: #475569;
 }
 
 .y2k-output-area {
@@ -723,7 +815,7 @@ body {
     box-shadow: 1px 1px 0px #f472b6;
 }
 
-/* Mini Window Cards for 01-04 Skills */
+/* Mini Skill Window Cards */
 .y2k-mini-card {
     background: #fffdf0;
     border: 2px solid #263354;
@@ -746,33 +838,7 @@ body {
     font-family: "Courier New", monospace;
     font-size: 11px;
 }
-/* ============================================================================
-   HERO Y2K WINDOW OVERRIDE (Rounded Corners + Rotating Glowing Border)
-   ============================================================================ */
-/* ============================================================================
-   HERO Y2K WINDOW + OUTER SPINNING PINK GLOW
-   ============================================================================ */
-.glass-glow-card.y2k-hero-window {
-    position: relative !important;
-    background: transparent !important;
-    padding: 0 !important;
-    border: 2.5px solid #263354 !important;
-    border-radius: 18px !important;
-    overflow: visible !important;
-    box-shadow: 0 0 22px rgba(244, 114, 182, 0.45) !important;
-}
 
-.glass-glow-card.y2k-hero-window::before {
-    display: none !important;
-}
-
-.glass-glow-card.y2k-hero-window .card__border {
-    inset: -4px !important;
-    border-radius: 21px !important;
-    z-index: -1 !important;
-    filter: blur(6px);
-    opacity: 0.9;
-}
 /* ============================================================================
    9. Y2K PASTEL FOLDER CARDS (FEATURED PROJECTS)
    ============================================================================ */
@@ -824,6 +890,22 @@ body {
 /* ============================================================================
    10. VS CODE FOLDER TREE EXPLORER (CERTIFICATES)
    ============================================================================ */
+.cert-explorer,
+#cert-explorer-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+}
+
+.cert-explorer .file-item,
+.cert-explorer .tree-label {
+    min-width: 0;
+    max-width: 100%;
+}
+
 .tree-container,
 .tree-container ul,
 .tree-item {
@@ -920,6 +1002,7 @@ body {
 .folder-open-icon {
     display: none;
 }
+
 .folder-closed-icon {
     display: block;
 }
@@ -927,6 +1010,7 @@ body {
 .tree-toggle:checked ~ .tree-label .folder-open-icon {
     display: block;
 }
+
 .tree-toggle:checked ~ .tree-label .folder-closed-icon {
     display: none;
 }
@@ -947,6 +1031,23 @@ body {
 
 .tree-toggle:checked ~ .tree-children-wrapper {
     grid-template-rows: 1fr;
+}
+
+@media (max-width: 767px) {
+    .cert-explorer-header,
+    .cert-explorer-status {
+        gap: 6px;
+        padding-left: 10px;
+        padding-right: 10px;
+        font-size: 11px;
+    }
+
+    .cert-explorer-status span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+    }
 }
 
 /* ============================================================================
@@ -993,9 +1094,17 @@ body {
     will-change: transform;
 }
 
-.c-sky    { background: #99D2E4; }
-.c-pink   { background: #f472b6; }
-.c-yellow { background: #FFF5A5; }
+.c-sky {
+    background: #99D2E4;
+}
+
+.c-pink {
+    background: #f472b6;
+}
+
+.c-yellow {
+    background: #FFF5A5;
+}
 
 .d1 { animation-delay: 0.00s; }
 .d2 { animation-delay: 0.10s; }
@@ -1031,6 +1140,33 @@ body {
     50% { width: 112px; opacity: 0.13; }
 }
 
+/* ============================================================================
+   12. CONTACT SECTION ACTIONS & ACCESSIBILITY
+   ============================================================================ */
+.contact-links,
+.contact-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.contact-links > a,
+.contact-links > button,
+.contact-actions > a,
+.contact-actions > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    text-align: center;
+    box-sizing: border-box;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .tree-children-wrapper,
     .tree-label,
@@ -1041,58 +1177,4 @@ body {
         animation: none !important;
         transition: none !important;
     }
-}
-.cert-explorer,
-#cert-explorer-card {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin-left: auto;
-  margin-right: auto;
-  overflow: hidden;
-}
-
-.cert-explorer .file-item,
-.cert-explorer .tree-label {
-  min-width: 0;
-  max-width: 100%;
-}
-
-@media (max-width: 767px) {
-  .cert-explorer-header,
-  .cert-explorer-status {
-    gap: 6px;
-    padding-left: 10px;
-    padding-right: 10px;
-    font-size: 11px;
-  }
-  .cert-explorer-status span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-width: 0;
-  }
-}
-.contact-links,
-.contact-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-}
-
-.contact-links > a,
-.contact-links > button,
-.contact-actions > a,
-.contact-actions > button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  max-width: 340px;
-  margin: 0 auto;
-  text-align: center;
-  box-sizing: border-box;
 }

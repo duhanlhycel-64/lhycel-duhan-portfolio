@@ -75,7 +75,7 @@ document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 // ==========================================
 // 4. HERO TYPEWRITER EFFECT
 // ==========================================
-const words = ["Machine Learning.", "Frontend Dev.", "Cloud Computing.", "Embedded Systems."];
+const words = ["Frontend Development.", "Backend Development.", "Data Mining.", "Embedded Systems."];
 let wordIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
